@@ -1,0 +1,6 @@
+@ProduktApiInMemory_HostAddress = http://localhost:5140
+
+GET {{ProduktApiInMemory_HostAddress}}/Produkter/
+Accept: application/json
+
+###
