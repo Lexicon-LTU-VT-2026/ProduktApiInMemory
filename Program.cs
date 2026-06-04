@@ -1,5 +1,6 @@
 
 using ProduktApiInMemory.Services;
+using Scalar.AspNetCore;
 
 namespace ProduktApiInMemory
 {
@@ -31,7 +32,16 @@ namespace ProduktApiInMemory
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
+                app.MapOpenApi();   // Genererar OpenAPI-dokumentet
+
+                // Enable Scalar
+                app.MapScalarApiReference();
+
+                // Enable Swagger
+                app.UseSwaggerUI(options =>
+                {
+                    options.SwaggerEndpoint("/openapi/v1.json", "API v1");
+                });
             }
 
             app.UseHttpsRedirection();
